@@ -1,48 +1,26 @@
-# Copernicus MCP Server Dockerfile
+# Copernicus MCP Server
+FROM python:3.13-slim
 
-# Use Python 3.11 slim image
-FROM python:3.11-slim
-
-# Set working directory
-WORKDIR /app
-
-# Set environment variables
 ENV PYTHONUNBUFFERED=1 \
     PYTHONDONTWRITEBYTECODE=1 \
     PIP_NO_CACHE_DIR=1 \
     PIP_DISABLE_PIP_VERSION_CHECK=1
 
-# Install system dependencies
-RUN apt-get update && apt-get install -y \
-    gcc \
-    g++ \
-    libgeos-dev \
-    && rm -rf /var/lib/apt/lists/*
+WORKDIR /app
 
-# Copy requirements first for better caching
-COPY requirements.txt .
+# shapely ships manylinux wheels; no compiler needed
+COPY pyproject.toml README.md ./
+COPY copernicus_mcp ./copernicus_mcp
 
-# Install Python dependencies
-RUN pip install --no-cache-dir -r requirements.txt
+RUN pip install .
 
-# Copy application code
-COPY src/ ./src/
-COPY pyproject.toml .
-COPY README.md .
-
-# Create non-root user
 RUN useradd -m -u 1000 appuser && chown -R appuser:appuser /app
 USER appuser
 
-# Health check
-HEALTHCHECK --interval=30s --timeout=3s --start-period=5s --retries=3 \
-    CMD python -c "import sys; sys.exit(0)"
+HEALTHCHECK --interval=30s --timeout=5s --start-period=10s --retries=3 \
+    CMD python -c "import copernicus_mcp"
 
-# Expose port for HTTP transport (optional)
-EXPOSE 3000
-
-# Set entrypoint
-ENTRYPOINT ["python", "-m", "copernicus_mcp"]
-
-# Default command (can be overridden)
+# Default: stdio transport (for MCP clients).
+# For HTTP: docker run ... copernicus-mcp --transport http --host 0.0.0.0 --port 8000
+ENTRYPOINT ["copernicus-mcp"]
 CMD []

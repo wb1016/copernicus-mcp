@@ -1,7 +1,6 @@
-fastmcp>=1.0.0
-httpx>=0.25.0
-pydantic>=2.0.0
-shapely>=2.0.0
-geojson>=3.0.0
-python-dateutil>=2.8.0
-typing-extensions>=4.0.0
+# Runtime dependencies (kept in sync with pyproject.toml).
+# Preferred install method: uv pip install -e ".[dev]"
+fastmcp>=2.0
+httpx>=0.27
+pydantic>=2.7
+shapely>=2.0
