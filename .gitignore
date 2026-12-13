@@ -11,7 +11,9 @@ __pycache__/
 build/
 develop-eggs/
 dist/
-downloads/
+# Only the runtime data directory at the repository root is ignored; the
+# source package is copernicus_mcp/downloader/ and must stay tracked.
+/downloads/
 eggs/
 .eggs/
 lib/

@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import asyncio
 
-from copernicus_mcp.downloads.jobs import DownloadJob, JobManager
+from copernicus_mcp.downloader.jobs import DownloadJob, JobManager
 
 
 class TestJobLifecycle:

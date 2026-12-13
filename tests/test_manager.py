@@ -7,7 +7,7 @@ import hashlib
 import httpx
 import pytest
 
-from copernicus_mcp.downloads.manager import (
+from copernicus_mcp.downloader.manager import (
     DownloadManager,
     resolve_output_dir,
     sanitize_filename,

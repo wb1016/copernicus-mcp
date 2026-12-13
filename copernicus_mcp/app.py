@@ -8,7 +8,7 @@ import httpx
 
 from .auth import TokenManager
 from .config import Settings
-from .downloads import DownloadManager, DownloadService, JobManager
+from .downloader import DownloadManager, DownloadService, JobManager
 from .odata import CatalogueClient
 
 
@@ -26,6 +26,7 @@ class App:
     async def aclose(self) -> None:
         """Release network resources."""
         await self.jobs.wait_all()
+        await self.downloads.aclose()
         await self.catalogue.aclose()
         await self.tokens.aclose()
 

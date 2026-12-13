@@ -161,7 +161,7 @@ copernicus_mcp/
 │   ├── query.py     # pure query builders (dates, geometry, filters)
 │   ├── models.py    # Product / Burst / Asset / Checksum models
 │   └── client.py    # async OData client (paging, retries)
-├── downloads/
+├── downloader/
 │   ├── manager.py   # streaming, resume, checksums, path confinement
 │   ├── jobs.py      # background job manager
 │   └── service.py   # executes download jobs
